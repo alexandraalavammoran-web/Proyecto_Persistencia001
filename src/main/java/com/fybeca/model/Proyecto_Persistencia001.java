@@ -1,5 +1,5 @@
 
-package com.mycompany.proyecto_persistencia001;
+package com.fybeca.model;
 
 import java.util.List;
 import jakarta.persistence.EntityManager;
@@ -15,7 +15,7 @@ public class Proyecto_Persistencia001 {
 
     public static void main(String[] args) {
         // 1. Inserción inicial de prueba
-        try (EntityManagerFactory emfInit = Persistence.createEntityManagerFactory("com.mycompany_Proyecto_Persistencia001_jar_1.0-SNAPSHOTPU")) {
+        try (EntityManagerFactory emfInit = Persistence.createEntityManagerFactory("com.fybeca.model.Proyecto_Persistencia001_jar_1.0-SNAPSHOTPU")) {
             EntityManager manager = emfInit.createEntityManager();
             manager.getTransaction().begin();  
             Pedidos_Fybecca pd1 = new Pedidos_Fybecca("Ana Farias", "Paracetamol 500gr", 2, 1.50);             
@@ -28,19 +28,32 @@ public class Proyecto_Persistencia001 {
 
         // 2. Ejecución de las 5 consultas JPQL (Requisito de la profesora)
         // Usamos el mismo nombre de la unidad de persistencia correcto
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.mycompany_Proyecto_Persistencia001_jar_1.0-SNAPSHOTPU");
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("com.fybeca.model.Proyecto_Persistencia001_jar_1.0-SNAPSHOTPU");
         EntityManager em = emf.createEntityManager();
+        // Limpia la caché local para forzar la lectura directa desde PostgreSQL
+        em.clear();
 
         try {
             // Consulta 1 para Cliente
-            List<Cliente> clientes = em.createQuery("SELECT c FROM Cliente c", Cliente.class).getResultList();
-            
+            //List<Cliente> clientes = em.createQuery("SELECT c FROM Cliente c", Cliente.class).getResultList();
+            //Consulta 1 (con Filtro, Ordenamiento y Paginación). 
+            List<Cliente> clientesFiltrados = em.createQuery("SELECT c FROM Cliente c WHERE c.nombre IS NOT NULL ORDER BY c.nombre ASC",Cliente.class)
+            .setFirstResult(0)
+            .setMaxResults(5)
+            .getResultList();
             // Consulta 2 para Pedidos_Fybecca
-            List<Pedidos_Fybecca> pedidos = em.createQuery("SELECT p FROM Pedidos_Fybecca p", Pedidos_Fybecca.class).getResultList();
-            
+            //List<Pedidos_Fybecca> pedidos = em.createQuery("SELECT p FROM Pedidos_Fybecca p", Pedidos_Fybecca.class).getResultList();
+            // Consulta 2 (Con Filtro y Ordenamiento): Pedidos con total mayor a 1.00 ordenados del más caro al más barato
+            List<Pedidos_Fybecca> pedidosFiltrados = em.createQuery("SELECT p FROM Pedidos_Fybecca p WHERE p.total > :monto ORDER BY p.total DESC",Pedidos_Fybecca.class)
+            .setParameter("monto", 1.00)
+            .setFirstResult(0)
+            .setMaxResults(5)
+            .getResultList();
             // Consulta 3 para Medicamento
-            List<Medicamento> medicamentos = em.createQuery("SELECT m FROM Medicamento m", Medicamento.class).getResultList();
-            
+            //List<Medicamento> medicamentos = em.createQuery("SELECT m FROM Medicamento m", Medicamento.class).getResultList();
+            // Consulta 3 (Con Ordenamiento Alfabético): Medicamentos ordenados por nombre
+            List<Medicamento> medicamentosOrdenados = em.createQuery("SELECT m FROM Medicamento m ORDER BY m.nombre ASC", Medicamento.class)
+            .getResultList();
             // Consulta 4 para Categoria
             List<Categoria> categorias = em.createQuery("SELECT cat FROM Categoria cat", Categoria.class).getResultList();
             
@@ -57,9 +70,8 @@ public class Proyecto_Persistencia001 {
             emf.close();
         }
 
-        // 3. Abre la interfaz gráfica al terminar todo
         SwingUtilities.invokeLater(() -> {
-            new VentanaPedidos().setVisible(true);
+        new Ventana_pedidos().setVisible(true);
         });
     }
 }

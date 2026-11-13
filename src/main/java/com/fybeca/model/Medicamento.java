@@ -1,4 +1,4 @@
-package com.mycompany.proyecto_persistencia001;
+package com.fybeca.model;
 
 /**
  *

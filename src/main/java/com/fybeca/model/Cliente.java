@@ -1,4 +1,4 @@
-package com.mycompany.proyecto_persistencia001;
+package com.fybeca.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

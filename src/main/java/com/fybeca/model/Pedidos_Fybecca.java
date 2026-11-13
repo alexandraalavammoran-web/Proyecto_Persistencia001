@@ -1,11 +1,13 @@
 
-package com.mycompany.proyecto_persistencia001;
+package com.fybeca.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import java.io.Serializable;
@@ -13,15 +15,15 @@ import java.io.Serializable;
 @Entity
 @Table (name="pd_pedidos")
 public class Pedidos_Fybecca implements Serializable{
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pd_pedidos_seq_gen")
-    @SequenceGenerator(name = "pd_pedidos_seq_gen", sequenceName = "pd_pedidos_seq", allocationSize = 1)
+@Id
+@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pd_pedidos_seq_gen")
+@SequenceGenerator(name = "pd_pedidos_seq_gen", sequenceName = "pd_pedidos_seq", allocationSize = 1)
     
     @Column (name="pd_id", nullable=false)
     private Integer id;
     
     @Column (name="pd_cliente", nullable=false)
-    private String cliente;
+    private String cliente;   
     
     @Column (name="pd_medicamento")
     private String medicamento;
