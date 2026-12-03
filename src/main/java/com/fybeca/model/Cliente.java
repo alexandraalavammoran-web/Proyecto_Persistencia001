@@ -28,4 +28,5 @@ public class Cliente {
     private List<Pedidos_Fybecca> pedidos;
     
     // Constructores, Getters y Setters escritos a mano
+   
 }
