@@ -2,7 +2,12 @@
 <persistence version="3.2" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
   <persistence-unit name="com.fybeca.model.Proyecto_Persistencia001_jar_1.0-SNAPSHOTPU" transaction-type="RESOURCE_LOCAL">
     <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+    <!-- Aquí se agrega las entidades de com.fybeca.model -->
     <class>com.fybeca.model.Pedidos_Fybecca</class>
+    <class>com.fybeca.model.Cliente</class>
+    <class>com.fybeca.model.Medicamento</class> 
+    <class>com.fybeca.model.Categoria</class> 
+    <class>com.fybeca.model.DetallePedido</class> 
     <properties>
       <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/pd_pedidos"/>
       <property name="jakarta.persistence.jdbc.user" value="postgres"/>

@@ -60,6 +60,16 @@ public class Proyecto_Persistencia001 {
             // Consulta 5 para DetallePedido
             List<DetallePedido> detalles = em.createQuery("SELECT d FROM DetallePedido d", DetallePedido.class).getResultList();
             
+            System.out.println("=== CONSULTAS JPQL ===");
+            System.out.println("Categorias encontradas: " + categorias.size());
+            System.out.println("Detalles de pedido encontrados: " + detalles.size());
+
+            System.out.println("--- CONSULTA JPQL (FILTRO, ORDEN Y PAGINACION) ---");
+            System.out.println("JPQL: SELECT p FROM Pedidos_Fybecca p WHERE p.total > :monto ORDER BY p.total DESC | monto > 1.00 | max 5");
+            for (Pedidos_Fybecca p : pedidosFiltrados) {
+            System.out.println("Pedido -> ID: " + p.getId() + " | Total: " + p.getTotal());
+            }
+            
             System.out.println("¡Todas las consultas JPQL se ejecutaron con éxito!");
 
         } catch (Exception e) {

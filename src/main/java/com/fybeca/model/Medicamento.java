@@ -35,6 +35,8 @@ public class Medicamento implements Serializable {
     @OneToMany(mappedBy = "medicamento")
     private List<DetallePedido> detalles;
 
+    public Medicamento() {
+    }
     // Constructor con parámetros
     public Medicamento(String nombre, Double precio, Integer stock, Categoria categoria) {
         this.nombre = nombre;

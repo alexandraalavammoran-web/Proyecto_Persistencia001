@@ -33,6 +33,8 @@ public class DetallePedido implements Serializable {
     @JoinColumn(name = "medicamento_id")
     private Medicamento medicamento;
 
+    public DetallePedido(){ 
+    }
     // Constructor con parámetros
     public DetallePedido(Integer cantidad, Double subtotal, Pedidos_Fybecca pedido, Medicamento medicamento) {
         this.cantidad = cantidad;
